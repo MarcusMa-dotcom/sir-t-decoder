@@ -4,6 +4,10 @@ import psutil
 import json
 
 class StreamManager:
+    """
+    Orchestrates multiple FFmpeg instances for SRT decoding to DeckLink playback.
+    Maintains the state, telemetry, and lifecycle of 4 independent stream channels.
+    """
     def __init__(self):
         self.streams = {
             1: self._default_config(1),
@@ -41,6 +45,10 @@ class StreamManager:
         return False
 
     def start_stream(self, stream_id):
+        """
+        Constructs the FFmpeg command based on SRT mode (Caller/Listener) and
+        hardware selection, then launches it in a background thread.
+        """
         if stream_id not in self.streams:
             return False
             
@@ -69,7 +77,10 @@ class StreamManager:
                 "-f", "mpegts", "/dev/null"
             ]
         else:
-            # We want async audio resampling and 16 channels, and vsync.
+            # Standard DeckLink playout with professional A/V sync settings:
+            # -af "aresample=async=1" (Audio sync)
+            # -ac 16 (16 channel embedded SDI audio)
+            # -vsync 1 (Video frame sync)
             cmd = [
                 "ffmpeg", "-hide_banner", "-y",
                 "-i", srt_url,
@@ -87,6 +98,10 @@ class StreamManager:
             
             import re
             def monitor_process(pid, st_id):
+                """
+                Parses the FFmpeg stderr stream in real-time to extract bitrate
+                and manage the 'playing/waiting' status of the UI.
+                """
                 for line in pid.stderr:
                     # Generic status indicators
                     if "Stream #0" in line:

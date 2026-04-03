@@ -1,3 +1,7 @@
+/**
+ * Sir-T Decoder Frontend Logic
+ * Handles real-time telemetry polling, stream state management, and UI reactivity via Vue.js.
+ */
 const { createApp, ref, onMounted } = Vue;
 
 createApp({
@@ -6,6 +10,7 @@ createApp({
         const devices = ref([]);
 
         const fetchStreams = async () => {
+            /** Polls the backend for the current status and statistics for all 4 channels. */
             try {
                 const res = await fetch('/api/streams');
                 const fetched = await res.json();
@@ -57,6 +62,7 @@ createApp({
         };
 
         const toggleStream = async (id) => {
+            /** Starts or stops a stream. Auto-saves configuration before starting. */
             try {
                 const streamData = streams.value[id];
                 if (streamData.status === 'stopped') {

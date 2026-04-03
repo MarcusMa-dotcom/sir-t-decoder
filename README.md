@@ -4,6 +4,8 @@
 
 Sir-T Decoder is a professional, high-performance 4-channel SRT-to-DeckLink decoder application. It is designed for broadcast environments where high A/V synchronicity and multi-channel audio support are critical.
 
+![Dashboard Overview](docs/img/dashboard_overview.png)
+
 ## Features
 
 - **4 Independent Channels:** Configure up to 4 concurrent SRT streams (Caller or Listener mode).

@@ -7,6 +7,9 @@ When you open `http://127.0.0.1:5055`, you are greeted by the **4-Channel Grid**
 
 ## 2. Configuring a Channel
 To set up a stream, look at the **Settings** card on the right side of each channel block:
+
+![Active Stream Setup](docs/img/active_stream.png)
+
 - **Channel Renaming:** Click directly on the "Channel X" title at the top to type a custom name. It saves automatically.
 - **SRT Mode:** Choose **Listener** if you want the decoder to wait for an incoming connection, or **Caller** to connect to a specific IP.
 - **Port & Latency:** Standard SRT parameters. Default latency is 200ms.
